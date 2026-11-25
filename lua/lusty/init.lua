@@ -1,4 +1,4 @@
--- Lusty pickers for the files/nvim config (native Rust backend).
+-- Lusty pickers for the nvim config (native Rust backend).
 --
 --   :LustyFilesystemExplorer [path]   filesystem picker (cwd or the given path)
 --   :LustyFilesystemExplorerFromHere  filesystem picker from the current file's dir

@@ -46,7 +46,7 @@ vim.g.loaded_ruby_provider=0
 -- Lusty pickers follow the fzf profile: prompt on top, info line, one entry
 -- per row and the footer. The old single bottom row is still available as a
 -- toggle (C-x inside the picker, or this variable); the layout reads it live
--- (files/nvim/lua/lusty/native_core.lua `one_line`), and LUSTY_ONE_LINE in
+-- (lua/lusty/native_core.lua `one_line`), and LUSTY_ONE_LINE in
 -- the environment wins over it.
 vim.g.LustyExplorerOneLine = 0
 

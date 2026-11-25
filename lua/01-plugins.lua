@@ -12,10 +12,10 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
-    -- Config dir is a read-only nix store link (~/.config/nvim), so the live
-    -- lock must live in state. The committed lazy-lock.json in the repo is a
-    -- pin snapshot: refresh it manually after :Lazy sync if you want to track
-    -- the latest versions (cp ~/.local/state/nvim/lazy-lock.json files/nvim/).
+    -- The live lock stays in the state dir instead of the config dir, so
+    -- `:Lazy sync` never rewrites a tracked file; lazy-lock.json here is a
+    -- committed pin snapshot. Refresh it from the host repo with
+    -- `just nvim-lock-sync` (copies ~/.local/state/nvim/lazy-lock.json here).
     lockfile = vim.fn.stdpath("state") .. "/lazy-lock.json",
     spec = { { import = "plugins" } },
     defaults = { lazy = true },

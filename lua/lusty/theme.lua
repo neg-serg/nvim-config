@@ -1,4 +1,4 @@
--- Minimal reader for the Lusty theme TOML (files/nvim/lua/lusty/theme.toml).
+-- Minimal reader for the Lusty theme TOML (lua/lusty/theme.toml).
 -- The file uses only simple `key = value` lines under [lusty.profile] and
 -- [lusty.colors], so a plain line parser is enough (no TOML dependency).
 --
