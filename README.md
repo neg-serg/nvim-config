@@ -38,6 +38,19 @@ lazy.nvim writes its live lock to `~/.local/state/nvim/lazy-lock.json`
 a snapshot of that file: refresh it with `just nvim-lock-sync` in the host
 repository after a `:Lazy sync`, review the diff, and commit it here.
 
+## Project-local settings
+
+`init.lua` reads an optional `.nvim.lua` from the project root, searching upward
+from the working directory. The file is loaded through `vim.secure.read()`, so a
+new file is trusted once — Neovim prompts, or `:trust` after the headless
+message — and remembered by content hash; another checkout cannot run code
+silently.
+
+The host repository (`/etc/nixos`) keeps its lint and format configs under
+`tooling/`. Its `.nvim.lua` passes those paths to nvim-lint (`ruff`, `selene`)
+and conform (`ruff_fix`, `ruff_format`), so buffer-level linting and formatting
+match `just lint` and `nix fmt`. Checkouts without the file are untouched.
+
 ## Checks
 
 None. The host's lint gate treats this tree as vendored data, so no Lua
