@@ -3,9 +3,9 @@
 -- [lusty.colors], so a plain line parser is enough (no TOML dependency).
 --
 -- The Rust front-end reads the same two sections (src/tui.rs) and dumps the
--- resolved values through `lusty --theme-map`; the parity smoke test compares
--- the two readers, so a new key must be added to both (and to the defaults
--- below, which mirror theme.toml so a missing file still renders like fzf).
+-- resolved values through `lusty --theme-map`. A new key must be added to both
+-- readers and to the defaults below, which mirror theme.toml so a missing file
+-- still renders with the same neg.nvim-derived palette.
 
 local M = {}
 
@@ -18,26 +18,26 @@ local DEFAULTS = {
   },
   colors = {
     bg = '#000000',
-    fg = '#4f5d78',
-    fg_current = '#8DA6B2',
-    hl = '#546c8a',
-    hl_current = '#005faf',
-    border = '#0b2536',
-    separator = '#0b2536',
-    info = '#3f5876',
-    input = '#6c7e96',
-    prompt = '#005faf',
-    pointer = '#005faf',
-    marker = '#04141C',
-    footer = '#ffffff',
-    preview_fg = '#4f5d78',
+    fg = '#6c7e96',
+    fg_current = '#d1e5ff',
+    hl = '#7095b0',
+    hl_current = '#a5c1e6',
+    border = '#233b58',
+    separator = '#1c334e',
+    info = '#607794',
+    input = '#d1e5ff',
+    prompt = '#367cb0',
+    pointer = '#4779b3',
+    marker = '#007a66',
+    footer = '#7387a1',
+    preview_fg = '#6e879f',
   },
 }
 
 local function parse()
   local out = { profile = {}, colors = {} }
-  -- LUSTY_THEME overrides the file (the Rust reader honours it too), so the
-  -- parity smoke test can point both interfaces at one fixture.
+  -- LUSTY_THEME overrides the file in both readers, so diagnostics and tests
+  -- can point the Neovim and Rust front-ends at one fixture.
   local path = os.getenv('LUSTY_THEME')
   if not path or path == '' then
     path = vim.fn.stdpath('config') .. '/lua/lusty/theme.toml'

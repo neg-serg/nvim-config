@@ -1,14 +1,14 @@
 # Lusty picker theme - shared by the nvim pickers and the standalone TUI.
 #
-# The values are the fzf profile from FZF_DEFAULT_OPTS
-# (modules/user/nix-maid/cli/search.nix): same glyphs, same palette, same
-# reverse layout (prompt on top, info line under it, footer at the bottom).
-# Change fzf's options and this file together, or the two interfaces drift.
+# The glyphs and reverse layout follow the fzf profile from FZF_DEFAULT_OPTS
+# (modules/user/nix-maid/cli/search.nix). The palette is derived from neg.nvim:
+# a pure-black ground, low-chroma steel-blue text and one green selection cue.
+# Oklab lightness separates list, match, current-match and current-line roles;
+# WCAG 2.x contrast floors keep the sRGB values readable on real terminals.
 #
 # The format stays the small `key = "value"` / `key = true|false` dialect both
 # readers parse without a TOML dependency (theme.lua in nvim, the Theme loader
-# in src/tui.rs; `lusty --theme-map` dumps the resolved values for the parity
-# smoke test).
+# in src/tui.rs; `lusty --theme-map` dumps the resolved values for comparison).
 
 [lusty.profile]
 # Prompt glyph (U+276F + two spaces), pointer (U+25B6) and multi-select
@@ -20,19 +20,20 @@ marker = "✓"
 footer_underline = true
 
 [lusty.colors]
-# fzf colour roles: fg_current is fg+, hl is hl, hl_current is hl+, input is
-# the terminal default foreground fzf draws the query in.
+# Role names retain their fzf meaning, but every value is a neg.nvim anchor:
+# norm/whit/func/high for the content ramp, shade_15 for secondary metadata,
+# shade_09/shade_08 for the frame, and diff_add for the selection marker.
 bg = "#000000"
-fg = "#4f5d78"
-fg_current = "#8DA6B2"
-hl = "#546c8a"
-hl_current = "#005faf"
-border = "#0b2536"
-separator = "#0b2536"
-info = "#3f5876"
-input = "#6c7e96"
-prompt = "#005faf"
-pointer = "#005faf"
-marker = "#04141C"
-footer = "#ffffff"
-preview_fg = "#4f5d78"
+fg = "#6c7e96"
+fg_current = "#d1e5ff"
+hl = "#7095b0"
+hl_current = "#a5c1e6"
+border = "#233b58"
+separator = "#1c334e"
+info = "#607794"
+input = "#d1e5ff"
+prompt = "#367cb0"
+pointer = "#4779b3"
+marker = "#007a66"
+footer = "#7387a1"
+preview_fg = "#6e879f"
