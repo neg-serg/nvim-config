@@ -16,6 +16,10 @@ abbrev('Q!', 'q!')
 abbrev('Qa', 'qa')
 abbrev('QA', 'qa')
 abbrev('QA!', 'qa!')
+-- Save-quit aliases. Only useful while kanata's `chords` layer is off: with it
+-- on, `q`+`w` within 120 ms is Esc at the keyboard level, so the abbreviation
+-- never gets the chance to expand. `;x` (`:x`) and `ZZ` are the chord-safe forms
+-- (lua/02-bindings.lua).
 abbrev('Wq', 'wq')
 abbrev('WQ', 'wq')
 abbrev('wQ', 'wq')

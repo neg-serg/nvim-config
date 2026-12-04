@@ -53,6 +53,13 @@ map('n', "`", "'")
 -- so there was no `;`-repeat of them to move onto `:`.
 map({'n', 'x'}, ';', ':')
 map('n', ':', '@:')
+-- Save-quit is `;x` (built-in `:x`: writes only when the buffer changed, then
+-- closes) or `ZZ`; `;wq` is not safe to type. The keyboard's kanata `chords`
+-- layer turns `q`+`w` pressed within 120 ms into Esc (files/hardware/kanata/
+-- kanata.kbd in /etc/nixos), so the bigram disappears before Neovim sees it and
+-- the command line is cancelled instead of run. Toggling that layer off (the
+-- bar's keyboard capsule, right click, or `f`+`j` on the keyboard) brings `;wq`
+-- back; the alternative above works on either layer.
 map('n', '<M-w>', '<Cmd>bd<CR>', {silent=true, desc = 'Delete buffer'})
 map('i', '<C-V>', '<C-R>+')
 map('c', '<C-a>', '<home>', {noremap=true})
