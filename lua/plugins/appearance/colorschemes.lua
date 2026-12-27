@@ -20,7 +20,7 @@ return {
         'bash', 'c', 'cpp', 'cmake', 'css', 'dockerfile', 'dot',
         -- no jsonc: main has no such language, the json parser covers the filetype
         -- javascript: *.str Strudel buffers are set to that filetype (plugins/strudel.lua)
-        'go', 'haskell', 'html', 'javascript', 'json', 'lua', 'luadoc', 'make',
+        'go', 'html', 'javascript', 'json', 'lua', 'luadoc', 'make',
         'markdown', 'markdown_inline', 'nix', 'python', 'regex', 'rust', 'toml',
         'typescript', 'vim', 'vimdoc', 'yaml',
       }

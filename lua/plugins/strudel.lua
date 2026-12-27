@@ -1,8 +1,7 @@
 -- Strudel live coding: the browser engine (strudel.cc) plays the audio while
 -- Neovim stays the editor. strudel.nvim keeps one *.str buffer in two-way sync
 -- with Strudel's own code editor and exposes :StrudelToggle / :StrudelUpdate.
--- It is the JavaScript sibling of the TidalCycles setup (plugins/filetypes.lua)
--- and sits next to supercollider.lua, the other live-coding engine.
+-- It sits next to supercollider.lua as another live-coding engine.
 --
 -- Deliberately not lazy: setup() registers the *.str/*.std filetype autocmd,
 -- and lazy loading that setup is the known upstream breakage (gruvw/strudel.nvim#5).
@@ -24,8 +23,8 @@ return {
       browser_exec_path = vivaldi ~= '' and vivaldi or nil,
     })
 
-    -- Buffer-local maps mirroring the Tidal ones: <leader>s* stays the
-    -- live-coding engine prefix, <M-CR> evaluates the current buffer.
+    -- Buffer-local live-coding maps: <leader>s* is the engine prefix,
+    -- and <M-CR> evaluates the current buffer.
     vim.api.nvim_create_autocmd({ 'BufRead', 'BufNewFile' }, {
       pattern = { '*.str', '*.std' },
       callback = function(ev)

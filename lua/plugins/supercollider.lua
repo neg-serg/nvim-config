@@ -1,7 +1,7 @@
 -- SuperCollider live coding: edit .scd files and evaluate into a sclang
 -- session (scnvim). The engine runs INSIDE this session: sclang is launched
 -- via the sclang-pwj wrapper (pw-jack), so s.boot starts scsynth as a
--- PipeWire-JACK client — no separate engine service, no TidalCycles.
+-- PipeWire-JACK client without a separate engine service.
 -- Live scene:  sc-live  (opens ~/notes/music/supercollider/live.scd)
 return {
   {
