@@ -5,6 +5,7 @@
   "codecompanion.nvim": { "branch": "main", "commit": "e9dd704197ffb6969477d53cdf79772b92e717c9" },
   "codediff.nvim": { "branch": "main", "commit": "0abad4aa022a34fab0deb90dd9379d5de1c9c329" },
   "conform.nvim": { "branch": "master", "commit": "016802de402556da54c36bd7359b441266b01cdd" },
+  "cphelper.nvim": { "branch": "main", "commit": "b5574fd8adc738bb325247329fc0f164d4d0f808" },
   "diffview.nvim": { "branch": "main", "commit": "4516612fe98ff56ae0415a259ff6361a89419b0a" },
   "dooing": { "branch": "main", "commit": "7ff620e11d023331403883280711e26d351809c6" },
   "ex-colors.nvim": { "branch": "main", "commit": "76a20ce29d160a4eb9f275a615dc8257cb15c58c" },
