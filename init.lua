@@ -22,6 +22,13 @@ end
 if defer_bare_tui then
   for name, spec in pairs(require'neg_boot_hl') do vim.api.nvim_set_hl(0, name, spec) end
   vim.g.colors_name = 'neg'
+  -- lazy's own UIEnter stats hook is only registered by lazy.setup (next tick), so
+  -- record real process CPU time for first-frame readiness here via its own API.
+  local lazypath = vim.fn.stdpath('data') .. '/lazy/lazy.nvim'
+  local old_pp = package.path
+  package.path = lazypath .. '/lua/?.lua;' .. lazypath .. '/lua/?/init.lua;' .. old_pp
+  require('lazy.stats').on_ui_enter()
+  package.path = old_pp
   vim.schedule(function() require'01-plugins' end)
 else
   require'01-plugins'
