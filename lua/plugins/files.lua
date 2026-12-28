@@ -1,4 +1,4 @@
--- File plugins: yazi, sshfs, vim-fetch
+-- File plugins: yazi, vim-fetch
 --
 -- yazi is THE file manager of this config: the old LustyExplorer filesystem
 -- keys (,l / ,C), the snacks smart-find key (ee) and cwd-open (_) all launch
@@ -74,26 +74,6 @@ return {
         -- snacks is the picker of record here (plugins/ui/snacks.lua).
         grep_in_directory = "snacks.picker",
         grep_in_selected_files = "snacks.picker",
-      },
-    },
-  },
-
-  -- │ █▓▒░ uhs-robert/sshfs.nvim                                                   │
-  {
-    "uhs-robert/sshfs.nvim",
-    enabled = function() return vim.fn.executable("sshfs") == 1 end,
-    cmd = { "SSHConnect", "SSHDisconnect", "SSHEdit", "SSHReload", "SSHBrowse", "SSHGrep" },
-    opts = {
-      mounts = {
-        base_dir = vim.fn.expand("$HOME") .. "/mnt",
-        unmount_on_exit = true,
-      },
-      ui = {
-        file_picker = {
-          auto_open_on_mount = true,
-          preferred_picker = "auto",
-          fallback_to_netrw = true,
-        },
       },
     },
   },
