@@ -6,7 +6,26 @@ vim.g.mapleader = ','
 vim.g.maplocalleader = ','
 vim.g.startup_logo = true
 require'00-settings'
-require'01-plugins'
+
+-- For bare interactive TUI launches, paint cached neg colors immediately and run
+-- lazy.setup on the next loop tick (after the window is up). File args, -c/+ commands
+-- and headless runs keep eager setup so startup events see all lazy handlers.
+local defer_bare_tui = (#vim.api.nvim_list_uis() > 0) and (vim.fn.argc(-1) == 0)
+if defer_bare_tui then
+  for _, arg in ipairs(vim.v.argv) do
+    if arg == '-c' or arg:sub(1, 1) == '+' then
+      defer_bare_tui = false
+      break
+    end
+  end
+end
+if defer_bare_tui then
+  for name, spec in pairs(require'neg_boot_hl') do vim.api.nvim_set_hl(0, name, spec) end
+  vim.g.colors_name = 'neg'
+  vim.schedule(function() require'01-plugins' end)
+else
+  require'01-plugins'
+end
 
 -- Project-local settings: a repository can ship .nvim.lua next to its .git.
 -- vim.secure.read() asks before trusting a file and remembers the answer by
