@@ -3,8 +3,9 @@
 -- with Strudel's own code editor and exposes :StrudelToggle / :StrudelUpdate.
 -- It sits next to supercollider.lua as another live-coding engine.
 --
--- Deliberately not lazy: setup() registers the *.str/*.std filetype autocmd,
--- and lazy loading that setup is the known upstream breakage (gruvw/strudel.nvim#5).
+-- Lazy on *.str/*.std reads and :Strudel* commands. Loading on BufReadPre
+-- (before BufRead) keeps setup()'s filetype and mapping autocmds in time, so
+-- lazy loading does not hit the upstream filetype breakage (gruvw/strudel.nvim#5).
 --
 -- The build installs puppeteer into the plugin dir. Its bundled Chromium
 -- download is skipped — the Nix store browser cannot be patched by npm — and
@@ -12,7 +13,8 @@
 -- profile). node/npm come from hosts/trantor/default.nix.
 return {
   'gruvw/strudel.nvim',
-  lazy = false,
+  event = { 'BufReadPre *.str', 'BufNewFile *.str', 'BufReadPre *.std', 'BufNewFile *.std' },
+  cmd = { 'StrudelExecute', 'StrudelLaunch', 'StrudelQuit', 'StrudelSetBuffer', 'StrudelStop', 'StrudelToggle', 'StrudelUpdate' },
   build = 'PUPPETEER_SKIP_DOWNLOAD=1 npm ci',
   config = function()
     local strudel = require('strudel')

@@ -16,29 +16,26 @@ return {
       "AbaoFromCUG/websocket.nvim",
     },
     ft = { "python", "markdown" },
-    -- neopyter's async layer calls the private `vim._async` module shipped in
-    -- Neovim 0.12. 0.13 replaced it with the public `vim.async` (different
-    -- scheduling) and deleted the old module, so the plugin fails to load on
-    -- the nightly (SUSTech-data/neopyter#62). Map the two calls it makes onto
-    -- the public API until upstream supports 0.13; inert on 0.12.
+    -- neopyter's async layer calls the private `vim._async` module removed in
+    -- 0.13 (SUSTech-data/neopyter#62). Register a lazy preload instead of
+    -- requiring `vim.async` and probing `vim._async` at startup, which scans
+    -- all lazy plugin paths on every launch. Inert on 0.12.
     init = function()
-      if not vim.async or pcall(require, "vim._async") then
-        return
-      end
-
-      package.preload["vim._async"] = function()
-        local async = vim.async
-        return {
-          -- `vim._async.run(fn, on_finish)`: completion moved to the task.
-          run = function(func, on_finish)
-            local task = async.run(func)
-            if on_finish then
-              task:on_complete(on_finish)
-            end
-          end,
-          -- Same `(argc, func, ...)` call shape and unchanged callback results.
-          await = async.await,
-        }
+      if vim.fn.has("nvim-0.13") == 1 then
+        package.preload["vim._async"] = function()
+          local async = require("vim.async")
+          return {
+            -- `vim._async.run(fn, on_finish)`: completion moved to the task.
+            run = function(func, on_finish)
+              local task = async.run(func)
+              if on_finish then
+                task:on_complete(on_finish)
+              end
+            end,
+            -- Same `(argc, func, ...)` call shape and unchanged callback results.
+            await = async.await,
+          }
+        end
       end
     end,
     opts = {
